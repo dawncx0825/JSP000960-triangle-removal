@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\inj}{\operatorname{inj}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\whp}{\xrightarrow{\mathbb P}}
+\newcommand{\oaipath}[2]{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026/build/#1.tex}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{Fixed subgraphs, distances and cuts in the terminal graph of random triangle removal}
+\author{Xiru An \quad (dawncx0825)}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting from $K_n$, repeatedly delete the edges of a uniformly chosen remaining triangle until none remains. For every fixed triangle-free simple graph with $b$ edges, the probability that all its prescribed edges survive is asymptotic to $(2n)^{-b/2}$, even for dense patterns. We condition the continuation argument of OpenAI on survival of a prescribed graph to an earlier time, using a direct estimate of its deletion hazard. We obtain induced subgraph counts, a product Poisson law for codegrees, a two-point distance law and simultaneous edge estimates for large cuts. We recover the known sharp edge count of OpenAI and Keevash.
+\end{abstract}
+
+\section{The terminal graph}
+
+Write $R$ for the final graph, $F=e(R)$, $A$ for its adjacency matrix and $J$ for the all-ones matrix. Put
+\[
+ \rho=(2n)^{-1/2},\qquad s=n\rho,\qquad c_*=\frac{1}{2\sqrt 2}.
+\]
+For a fixed finite simple graph $H$, put $v=v(H)$, $b=e(H)$,
+$\mu_H=n^v\rho^b$. Let $\inj(H,R)$ count labelled edge-preserving injections, and $\inj_{\rm ind}(H,R)$ those also preserving nonedges. There is no division by automorphisms. Define
+$d_*(H)=\max_{K\subseteq H,\,v(K)>0}e(K)/v(K)$, with empty maximum zero.
+
+\begin{theorem}\label{main}
+For each fixed triangle-free $H$ and each prescribed injection $\phi$ into $[n]$,
+\begin{equation}\label{law}
+ \PP(\phi\text{ induces }H\text{ in }R)
+ \sim\PP(\phi(H)\subseteq R)\sim\rho^b .
+\end{equation}
+Both expected counts are asymptotic to $\mu_H$. If $d_*(H)<2$, then
+\[
+ \inj(H,R)/\mu_H,\quad \inj_{\rm ind}(H,R)/\mu_H
+ \longrightarrow 1\quad\text{in }L^2 .
+\]
+This includes every two-degenerate graph without triangles. If $d_*(H)>2$, then with probability tending to one $R$ contains no copy. For a fixed finite list of pairwise nonisomorphic triangle-free graphs with $b=2v>0$ and every proper nonempty subgraph of density less than two, the unlabelled copy counts converge jointly to independent Poisson variables with respective means $2^{-v}/|\operatorname{Aut}H|$.
+\end{theorem}
+
+Here and below a nonempty subgraph has at least one vertex. A triangle anywhere in the prescribed graph gives probability zero. At the critical density the Poisson assertion requires strict balance. For instance $K_{4,4}$ satisfies it, since the density of a complete bipartite graph with positive part sizes increases strictly in each size. Its mean in the limit is $1/294912$.
+
+For fixed $k\ge2$, given $R$ sample an ordered tuple of $k$ distinct vertices uniformly. Let $\nu_{R,k}$ and $\xi_{R,k}$ be the resulting conditional laws of the lists of codegrees and distances, respectively, over the $\binom k2$ unordered pairs of positions. Disconnected pairs have distance $\infty$. Write $\whp$ for convergence in probability over the deletion process.
+
+\begin{theorem}\label{structure}
+As $n\to\infty$,
+\begin{align}
+ F/n^{3/2}&\longrightarrow c_*\quad\text{in } L^2,\label{edge}\\
+ d_{\rm TV}\big(\nu_{R,k},\Poi(1/2)^{\otimes\binom k2}\big)&\whp 0,\label{local}\\
+ d_{\rm TV}\big(\xi_{R,k},[(1-e^{-1/2})\delta_2+e^{-1/2}\delta_3]^{\otimes\binom k2}\big)&\whp 0,\label{distance}\\
+ \|A-\rho J\|_{\op}/\sqrt n&\whp 0.\label{spectral}
+\end{align}
+Thus the proportions of pairs at distances two and three approach $39.35\%$ and $60.65\%$, respectively, to the indicated precision. For each fixed $\alpha>0$, all but $o_{\PP}(n)$ vertices have degree within $\alpha s$ of $s$, and simultaneously for all disjoint $S,T$ of size at least $\alpha n$,
+$e_R(S,T)=(1+o_{\PP}(1))\rho|S||T|$. The independence number is $o_{\PP}(n)$.
+\end{theorem}
+
+\paragraph{Scope and contribution.}
+Bollob\'as \cite[pp.~231--232]{bo} asks for the order of the expectation and a constant upper bound on the $n^{3/2}$ scale with probability tending to one. Problem 3.61 in \cite{va} asks for typical parameters and structure. The combined formulation appears in \cite{ep}. We address structure through all fixed patterns, joint local and metric statistics and a uniform global estimate. The distance result allows an exceptional fraction of pairs and does not assert connectivity or diameter three.
+
+Equation \eqref{edge} is already Theorem 1.1 of \cite{openai} and the triangle case of Theorem 6.1 of \cite[p.~21]{keevash}. Our proof uses Joos--K\"uhn \cite{jk} and follows the priority, stability and witness methods of \cite[Sections 2--7]{openai}. Those moment comparisons test one or two uniformly sampled edges. Conditioning on a configuration of prescribed edges may cost a power of $n$ far larger than their error. We instead estimate the probability of an entire fixed pattern at the prefix, condition on its presence, and rework the collision estimate with a common root graph. This also avoids assuming that a typical prefix contains a copy of a rare pattern.
+
+\paragraph{Authorship.} Research project directed by Xiru An. OpenAI Codex developed the arguments and prepared the manuscript and finite checks with the supplied draft and research notes.
+
+\section{The early process}
+Fix $H$ with $b\ge1$. All constants can depend on it. Take
+\[
+ B=50+b,\quad L=2B,\quad \epsilon=1/(20L),\quad r=4/\epsilon,
+ \quad M=\max\{r+1,v+L+1,3L+2\}.
+\]
+Here $r$ is even. Write $G_i$ for the graph after $i$ steps, freezing after termination. Set $p_i=1-1/n-6i/n^2$, let $i_0$ be the last index with $p_i\ge n^{-1/2+\epsilon}$, and put
+\[
+ G=G_{i_0},\quad p=p_{i_0}=n^{-1/2+\epsilon}+O(n^{-2}),\quad D=np^2\sim n^{2\epsilon}.
+\]
+
+\begin{lemma}[Early estimates]\label{early}
+Except on an event of probability $n^{-\omega(1)}$, the process reaches $i_0$ and every $G_i$ for $0\le i\le i_0$ has the following properties, for some fixed $c>0,C<\infty$, using $p_i,np_i^2$ in place of $p,D$ at time $i$. Denote this simultaneous prefix event by $\mathcal G$.
+\begin{enumerate}
+\item Degrees and codegrees of distinct vertices are $np$ and $D$, respectively, to relative error at most $n^{-c}$. Each graph induced by a neighbourhood has $(1\pm n^{-c})D^j$ labelled embeddings of the cycle $C_j$, $3\le j\le r$.
+\item For a graph $Q$ of order at most $M$ with independent distinguished set $I$, prescribe distinct images of $I$. Write $s(Q,I)=n^{|V(Q)|-|I|}p^{e(Q)}$ and $\kappa=(1+\log n)^C$. The number of extensions is at most $\kappa s(Q,I)$ if $s(Q',I)\ge1$ for every subgraph $Q'$ retaining $I$. It is at most $\kappa$ if $s(Q,I)\le s(Q[U],I)$ for every $I\subseteq U\subseteq V(Q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give the parameter check for the specialization of \cite[Lemmas 7.15 and 10.1]{jk} in \oaipath{prefix}{the early-prefix argument of \cite{openai}}. The relevant definitions are on pp.~3 and 9--11 of \cite{jk}, the extension bounds on pp.~16--17 and the stopping estimate on p.~50. The triangle is strictly $2$-balanced of $2$-density two. Choose the small parameter $\eta$ there with $\eta<\epsilon/2$ and $\eta^{-4}\ge M$, then their $\delta>0$ sufficiently small. Initially the extension counts with $a$ free vertices and $s$ fixed vertices are $\fall{n-s}{a}$. Relative to $n^a(1-1/n)^d$, for $d$ edges outside the roots, the error is $O_M(n^{-1})$. In (P1)--(P2) this error is smaller than both $\zeta_{\rm init}=n^\delta/(\sqrt n(1-1/n))$ and $\zeta_{\rm init}^\delta$, choosing $\delta<1/2$. With $a\ge1$ the scale is asymptotic to $n^a$, above the thresholds in (P3)--(P4), which are at most $n^{1/2}$. This verification applies up to their full size cap $\eta^{-4}$ with constants depending on $\eta$. For no free vertices the count is one.
+
+The horizon $n^{-1/2+\eta}$ lies beyond our stopping point. In the balanced-template estimate put $x_i=np_i^2$ and $\zeta_i=n^{\eta^2}x_i^{-1/2}$. A balanced template of density at most two with $a\ge1$ free vertices has scale at least $x_i^a\gg\zeta_i^{-\sqrt{\delta}}$ throughout, since $x_i\ge n^{2\epsilon}$. Apply the estimate to an edge with one fixed vertex, a two-edge path with endpoints fixed, and a wheel with centre fixed. In the wheel any $a$ selected free vertices support at most $a$ spokes and $a$ rim edges. Root-root adjacencies are ignored. Throughout this interval the relative error is bounded by $\zeta_{i_0}^\delta$, so take $0<c<\delta(\epsilon-\eta^2)$. The two remaining bounds are the two cases of Lemma 7.15, with the largest logarithmic exponent for these fixed sizes, at most $2^{M+1}-2$. In the second case the completion scale after enlarging the roots to $U$ is $s(Q,I)/s(Q[U],I)$ since internal edges are ignored. The stopping estimate excludes failure with probability at most $\exp(-(\log n)^{4/3})$, including premature termination by triangle count control. We condition only on information through $i_0$, never on later stopping controls.
+\end{proof}
+
+\begin{lemma}[Prescribed edges at the prefix]\label{hazard}
+For every fixed set $S$ of $d$ distinct edges of $K_n$, uniformly in their labels and allowing triangles,
+\[
+ \PP(S\subseteq E(G),\,\mathcal G)=(1+o(1))p^d,
+\]
+where $\mathcal G$ is the good prefix event of Lemma~\ref{early}. The same holds without $\mathcal G$.
+\end{lemma}
+
+\begin{proof}
+We may take $d\ge1$. On any history through $i<i_0$ where the process has reached $i$ with the codegree bounds and $S$ still present, the total triangle count is
+$(1+O(n^{-c}))n^3p_i^3/6$, by summing codegrees over $n^2p_i/2$ edges and dividing by three. The number meeting $S$ in an edge is
+\[
+ dnp_i^2(1+O(n^{-c}))+O_d(1).
+\]
+Indeed each pair of distinct edges belongs to at most one common triangle. Thus the next-step loss probability is
+$d a_i(1+O_d(\beta))$, where $a_i=6/(n^2p_i)$ and $\beta=n^{-c}+D^{-1}$.
+
+No conditioning on future regularity is needed. Write $P_i=\PP(S\subseteq E(G_i))$ and $\delta_n=\PP(\mathcal G^c)$. The probability of a history failing the current bounds or failing to reach $i$ is at most $\delta_n$. For some fixed $K_d$ we therefore have
+\[
+ (1-da_i(1+K_d\beta))P_i-\delta_n
+ \le P_{i+1}\le (1-da_i(1-K_d\beta))P_i+\delta_n .
+\]
+The multipliers are in $[0,1]$ for large $n$, so iteration from $P_0=1$ costs at most $i_0\delta_n$. Since $1-a_i=p_{i+1}/p_i$, we have
+$\sum_{i<i_0}a_i\le\log(p_0/p)=O(\log n)$ and
+$\sum_{i<i_0}a_i^2\le(\max a_i)O(\log n)=o(1)$.
+The logarithm of either product differs from $d\log(p/p_0)$ by
+$O_d(\beta\log n+\sum_i a_i^2)=o(1)$.
+Finally $p_0=1-1/n$ and $(1+i_0)\delta_n=o(p^d)$. This proves both claims.
+\end{proof}
+
+
+\section{Continuation with independent copies}
+
+Fix such a $G$. Give each triangle an independent uniform priority in $[0,1]$. Scan in increasing order, accepting a triangle whenever all its edges are present. This gives the continuation law because the next accepted triangle is the first among the currently present ones in a uniform remaining order. More precisely, after any scanned prefix the remaining permutation is uniform, and a triangle still present cannot have been scanned earlier. Triangles already destroyed can never become available again.
+
+A query asks whether an edge survives up to a threshold. It tries incident triangles below that threshold in increasing order. For each, ask if the other two edges both survived before its priority. Stop with failure at the first affirmative answer. A two-edge query uses the merged candidate list for the two edges, excluding their parent triangle. The candidates each meet exactly one of the two edges. The child of a candidate is the pair query for its two other edges at its priority, omitting that candidate. Thresholds use strict inequality. In the finite test the omitted parent is at the threshold itself. This recursion is exact by induction in priority order. Before the first successful candidate all queried edges are present, and the answer for the other two edges determines acceptance. We expose the entire priority list on entry to a query, including untraversed candidates.
+
+In the independent version give each occurrence in the recursion its own fresh priority. Any path of length $j$ has decreasing priorities, with probability $1/j!$ for a given path. For at most $b$ roots the probability of depth at least $j$ is at most $b(4D)^j/j!$, tending to zero for each fixed $G$. One can therefore preassign all occurrence variables on the countable tree of candidate sequences, and any depth truncation error tends to zero before taking $n\to\infty$. Let $q_e(t)$ denote the independent success probability of survival for edge $e$, and $q_{e,T}$ the version omitting triangle $T$ at that call. For $T=\{e,f,g\}$ set
+\[
+ I_{e,T}(t)=\int_0^t q_{f,T}(u)q_{g,T}(u)\,du,\qquad
+ q_e(t)=\prod_{T\ni e}(1-I_{e,T}(t)).
+\]
+Omission deletes one factor. The two omitted-parent lists in a pair have disjoint independent subtrees. For the pair $f,g$ at threshold $t$ the probability of success is exactly $q_{f,T}(t)q_{g,T}(t)$, since success requires every candidate below threshold in both lists to fail, irrespective of the merged ordering. Hence the integral and product follow by conditioning on a candidate priority. The integral first gives continuity, then continuous differentiability of the products.
+
+\begin{lemma}[Uniform stability]\label{stable}
+With $q(t)=(1+2Dt)^{-1/2}$, both $q_e(t)$ and $q_{e,T}(t)$ equal $(1+o(1))q(t)$ uniformly, and $\max I_{e,T}(t)=O((\log n)/D)$.
+\end{lemma}
+
+\begin{proof}
+Let $A_*$ be adjacency on the edges of $G$ by membership in a common triangle. We first show that $A_*/D=P+R_*$, where $P$ is the sum of the averaging projections on the stars at vertices of $G$, $\|R_*\|_2=O(n^{-\gamma})$ for some $\gamma>0$, and $\|R_*\|_\infty=O(1)$. Matrix norms in this argument are induced norms.
+
+On a star, $A_*$ receives a contribution from the adjacency $M_u$ of the neighbourhood graph. The row sums of $M_u/D$ are $1+O(n^{-c})$. By counting closed walks,
+\[
+ \mathrm{tr}((M_u/D)^r)=1+O(n^{-c}+D^{-1}+npD^{-r/2}).
+\]
+Indeed the injective walks give the first term. Tree supports have at most $r/2$ edges and at most $O_r(np)(2D)^{r/2}$ embeddings in total. Other noninjective supports contain a cycle of length $j<r$, giving $O_r(D^j)$ possible images, followed by at most $r-1-j$ vertex choices along a forest, each costing at most $2D$. All three errors decay polynomially by our choice of $r$. The top eigenvalue is $1+O(n^{-c})$ by the row sums. Evenness of $r$ bounds every other eigenvalue in absolute value by a negative power of $n$. The unit constant vector has residual $O(n^{-c})$ for eigenvalue one, so its projection off the top eigenspace has norm $O(n^{-c})$. This gives the required approximation on a star. Sum the quadratic-form errors using that each edge belongs to exactly two stars. The row norm bound follows from the bounded row sums of both nonnegative matrices.
+
+For $Uy(uv)=y_u+y_v$ and $Vx(u)$ the average of $x$ over the star at $u$, we have $P=UV$ and $VU=I+W$ where $W$ is the random walk on $G$. Thus
+\[
+ e^{-sP}=I-U\int_0^s e^{-w(I+W)}\,dw\,V,\qquad
+ \|e^{-sP}\|_\infty\le1+2s.
+\]
+Indeed $\|e^{-w(I+W)}\|_\infty\le e^{-w}e^{w\|W\|_\infty}=1$. As $P$ is positive semidefinite, $\|e^{-sP}\|_2\le1$. For any fixed $h>2$, Riesz--Thorin interpolation gives $\|R_*\|_h=O(n^{-2\gamma/h})$ and $\|e^{-sP}\|_h\le1+2s$. For $0\le s\le\log n$, Duhamel's formula bounds the supremum $K$ of $\|e^{-sA_*/D}\|_h$ by
+\[
+ K\le 1+2\log n+O((1+\log n)^2 n^{-2\gamma/h})K.
+\]
+Consequently the induced maximum norm of the same semigroup is $O(n^{2/h}\log n)$, since there are at most $n^2$ edges.
+
+Set $s=\frac12\log(1+2Dt)$ and $z_e=\log(q_e/q)$. Choose $0<a<\min(c,2\epsilon)/2$ and $2/h<a/2$. Start at $t=0$, where all factors are one, and work up to the first bootstrap boundary. While $\|z\|_\infty\le n^{-a}$ and $I_{e,T}\le1/2$, integration gives $I_{e,T}\le4e^{2n^{-a}}\int_0^1 q(u)^2du=O((\log n)/D)$. Differentiating gives
+\[
+ \frac{dz_e}{ds}=1-\frac1D\sum_{T=\{e,f,g\}\ni e}
+ \frac{\exp(z_f+z_g)}{\prod_{a'\in T}(1-I_{a',T})}.
+\]
+Here $ds/dt=Dq^2$, and each omitted-parent probability divides its full probability by $1-I$. The constant term in the sum differs from one by $O(n^{-c})$ and its linear part is $(A_*/D)z$. Thus $\|z'+(A_*/D)z\|_\infty=O(n^{-2a}+n^{-c}+(\log n)/D)$. Since $z(0)=0$, the semigroup estimate gives $\|z\|_\infty=O(n^{2/h-2a}\log^2 n)=o(n^{-a})$. Both bounds improve strictly, so continuity extends them through $t=1$. Removing one factor gives the result for the omitted-parent probabilities.
+\end{proof}
+
+\section{Simultaneous survival of prescribed edges}
+
+\begin{lemma}\label{embedding}
+Fix a triangle-free $H$ and distinct labels for its vertices. Write $\mathcal H$ for the event that its prescribed edges are present at $i_0$. For $b\ge1$,
+\[
+ \PP(H\subseteq R\mid\mathcal H\cap\mathcal G)=(1+o(1))q(1)^b .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the conditional prefix law given $\mathcal H\cap\mathcal G$, of positive mass by Lemma~\ref{hazard}. Given $G$, run all $b$ single-edge queries at threshold one, regardless of the earlier root answers. Use independent occurrence priorities in the unfolding. By Lemma~\ref{stable} all roots succeed with probability $(1+o(1))q(1)^b$ uniformly in $G$. In the finite model assign to each triangle type the value at its first exposure and reuse that value thereafter. Before the first repeat, the next type is determined by $G$ and the past and its new value is independent uniform. After a repeat one can finish the finite experiment by sampling all unassigned types independently. Thus the two answers agree unless some triangle occurs twice on the exposed lists in the independent experiment. This includes candidates never tried.
+
+\paragraph{Geometry of a first repeat.}
+Build a formal graph in order of entry into calls. Start with one copy of $H$, even when the different root edges share endpoints. A child call entered through a candidate on focus edge $xy$ adds a new vertex $z$ joined to $x,y$, labelled by the third vertex of that candidate. Its focus consists of $xz,yz$, and it omits $xyz$. All formal edges have a unique focus call, possibly a root still to run. Each formal triangle is an attachment triangle, since $H$ is triangle-free and the youngest vertex of any other triangle has just two older neighbours.
+
+With injective labels and no adjacency of images of formal nonedges, no candidate type can repeat. Indeed a pair list contains no duplicate because the only triangle containing both focus edges is omitted. Between different calls a repeated candidate must contain two distinct formal focus edges, and its third side must also be a formal edge by the adjacency assumption. Of the three sides of this formal triangle only the old one can expose it, and only in its unique focus call.
+
+If instead a label first repeats at the birth on $xy$ of a vertex labelled like an older $w$, then $w\ne x,y$. If $xw$ or $yw$ is missing formally, its endpoints already witness an extra adjacency before this birth. If both are present, $xyw$ is an attachment triangle. Either $xy$ is one of its two new edges, in which case its focus call omits this candidate, or $w$ was attached on $xy$, in which case the unique call focusing on $xy$ would have entered the same candidate twice. Neither can happen. This argument also covers different branches and different root trees.
+
+Consequently a repeat implies a pair of formally nonadjacent marks with adjacent images in an injectively labelled partial graph. Retain $H$ and only the ancestor paths ending at the births of the marks, with no path needed for a mark in $H$. This preserves all attachment edges required on the paths and the marked nonedge. The retained calls need only have been entered. Their answers are unrestricted.
+
+\paragraph{Patterns.}
+If the paths share a root, take their maximal common initial segment as a trunk, followed by two arms. For separate roots use an empty trunk. A single path can be taken as a single arm, and one mark can end the trunk when ancestral to the other. Let $h_0,h_1,h_2$ be their lengths in births, $\ell=h_0+h_1+h_2$. There are at most $O_H(2^\ell)$ patterns for fixed lengths. Root and mark choices in $H$ and the assignment of segments have bounded multiplicity. Each birth chooses one of at most two parental focus edges, ordered by the formal attachment, and other marks are at segment ends. There is no interleaving factor since we prescribe no relative visit order between arms.
+
+Let $Q^+$ include the extra marked edge and write $Y(G)$ for its number of injective labellings extending the prescribed labels of $H$ in $G$. We claim
+\begin{equation}\label{count}
+ \E[Y(G)\mid\mathcal H\cap\mathcal G]\le O_H(1)(2D)^\ell D^{-B}.
+\end{equation}
+For $\ell<L$ the graph $Q^+$ has $b+2\ell+1$ edges. Apply Lemma~\ref{hazard} to it and to $H$. Each extension has conditional probability $(1+o(1))p^{2\ell+1}$, uniformly over the bounded sizes involved. There are at most $n^\ell$ assignments. Thus the left side is $O_H(D^\ell p)$ and $pD^B=n^{-1/2+(2B+1)\epsilon+o(1)}=o(1)$. This is an averaged estimate over conditional prefixes. A deterministic estimate for every prescribed root in a good graph would fail already for $\ell=0$ if two nonadjacent roots have adjacent images.
+
+For $\ell\ge L$ we work in any fixed good $G$. Order births with parents first, and label all but the last $L$ in at most $(2D)^{\ell-L}$ ways by codegrees. The last birth is marked, since every birth leads to a mark. For the last $L$ vertices retain their two backward edges each and the extra edge. Make all earlier endpoints of these edges distinguished, with no edges among the distinguished vertices imposed. This uses at most $3L+1$ vertices, and ignoring possible further forbidden labels only increases the number of extensions. The scale is
+\[
+ D^L p=n^{-1/2+(2L+1)\epsilon+o(1)}=o(1).
+\]
+For any proper subset $U$ of these $L$ births the induced template with all distinguished vertices retained has at most $2|U|$ edges. Otherwise the extra edge and both backward edges of every included birth are present. Both marks must be retained. Each mark in the suffix forces its parent there if that parent is in the suffix, since both possible attachment edges contain the parent's new vertex. Iterating includes all its suffix ancestors. A mark outside the suffix has no suffix ancestor. The two paths cover the suffix, giving a contradiction even at a fork or with distinct roots. Hence every proper intermediate scale is at least $D^{|U|}\ge1$. The second extension bound in Lemma~\ref{early} leaves at most $\kappa$ choices. Since $\kappa=o(D^{L-B})$, this proves \eqref{count} with no length-dependent constant.
+
+\paragraph{Probability of entering the paths.}
+Fix $G$ and a labelling counted above. Work on the full independent unfolding, including unused branches. An impossible prescription has probability zero. Otherwise condition only on the $\ell$ independent occurrence priorities leading to the selected children. They must decrease on each path. At a selected non-root call with one or two required children let $t$ be the largest of their priorities. Every unprescribed candidate there of priority below $t$ must return a negative child answer, since an affirmative one would stop the call. Dropping any restrictions on answers of required children gives an upper bound. The retained restrictions involve disjoint off-path occurrence variables at all selected calls, even when triangle types agree.
+
+For focus $f,g$ with parent $T$, the probability of these restrictions at that call is at most
+\[
+ \frac{q_{f,T}(t)q_{g,T}(t)}{(1-\max I)^2}
+ \le 2w(t),\qquad w(t)=(1+2Dt)^{-1},
+\]
+by deleting at most two product factors and applying Lemma~\ref{stable}. Write $C_D=1+2D$. At most two selected steps leave roots. Ignoring root restrictions and inserting a weight $2w$ per such step costs at most $C_D^2$. There is at most one non-root fork, where $w(\max(u,v))\le C_D w(u)w(v)$. Leaves impose no restrictions. Integrating and retaining just the ordering within each segment therefore bounds the visit probability by
+\[
+ C_D^3\frac{(2u_D)^\ell}{h_0!h_1!h_2!},
+ \qquad u_D=\int_0^1 w(t)\,dt=\frac{\log C_D}{2D}.
+\]
+Indeed each segment's symmetric integrand has equal integral on every order simplex. This bound is uniform over labellings and prefixes.
+
+Multiply by \eqref{count}, sum over patterns and then all triples of nonnegative lengths. The conditional collision probability is at most
+\[
+ O_H(D^{-B}C_D^3)\prod_{i=0}^2
+ \sum_{h_i\ge0}\frac{(8Du_D)^{h_i}}{h_i!}
+ = O_H(D^{-B}C_D^{15})=O_H(D^{15-B}).
+\]
+Dividing by $q(1)^b=C_D^{-b/2}$ leaves $O_H(D^{-35-b/2})=o(1)$. The coupling proves the lemma.
+\end{proof}
+
+
+\section{Subgraph counts and their fluctuations}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $R\subseteq G$, Lemmas~\ref{hazard} and \ref{embedding} give
+\[
+ \PP(H\subseteq R)=(1+o(1))p^bq(1)^b+O(\PP(\mathcal G^c))
+ \sim\rho^b,\qquad
+ \frac{p q(1)}{\rho}=\sqrt{\frac{2D}{1+2D}}\to1 .
+\]
+The exceptional probability is smaller than every fixed inverse power. For $b=0$ containment is certain. An extra edge on a specified nonedge has joint probability zero if it makes a triangle, and otherwise $O_H(\rho^{b+1})$ by the same result for the enlarged graph. A union bound proves the induced version. Summing over $\fall nv$ injections gives both expectations, where $\fall xr=x(x-1)\cdots(x-r+1)$ with $\fall x0=1$.
+
+For $X=\inj(H,R)$, vertex-disjoint pairs have expectation $(1+o(1))\mu_H^2$ by the result on $H\sqcup H$. Classify other pairs by the partial bijection identifying their common vertices. For an overlap of $a>0$ vertices and $d$ common edges, the union has $2v-a$ vertices and $2b-d$ edges. It contributes zero if it contains a triangle and otherwise at most
+\[
+ O_H(n^{2v-a}\rho^{2b-d})=O_H(\mu_H^2 n^{-a+d/2}).
+\]
+The intersection is a subgraph of $H$. If $d_*(H)<2$ the exponent is negative in all finitely many cases. Thus $\E X^2\sim\mu_H^2$. The induced count has the same leading expectation and its second moment is squeezed between its squared mean and $\E X^2$. This proves both $L^2$ statements. A two-degenerate graph admits an order with at most two earlier neighbours per vertex, so every $a$-vertex subgraph with $a>0$ has at most $2(a-1)$ edges. If $d_*(H)>2$, a subgraph of density greater than two has vanishing expected count, giving the absence claim.
+
+For the strictly balanced critical case consider any fixed mixed factorial moment of the numbers of copies, counting each image edge set once. These graphs are connected, as a component would otherwise have density at least two, and they have no isolates. Disjoint copies give the product of the stated means to the required powers by \eqref{law}, dividing by an automorphism factor per copy. For an overlapping tuple, reorder to start with two intersecting distinct copies. Their intersection is proper in both since a proper subgraph cannot have density two. Thus for their union $v-e/2<0$. Each further copy adds
+$-(v(I)-e(I)/2)\le0$ to this quantity, where $I$ is its intersection with the previous union including shared vertices. There are only finitely many overlap types at fixed orders. Their expectations vanish by \eqref{law} or triangle exclusion. These mixed factorial moments determine the asserted limit by the moment argument below. Extra edges inside a critical copy have total expected exceptional count $O_H(\mu_H\rho)=o(1)$, so the same law holds for induced copies.
+\end{proof}
+
+\section{Typical structure}
+\begin{proof}[Proof of Theorem~\ref{structure}]
+For a single edge $\inj(K_2,R)=2F$. Theorem~\ref{main} gives \eqref{edge}. Writing $Y=F/n^{3/2}$, we obtain
+\[
+ |\E Y-c_*|\le\|Y-c_*\|_2\to0,\qquad
+ \PP(Y>C)\le\frac{\E(Y-c_*)^2}{(C-c_*)^2}\to0\quad(C>c_*).
+\]
+Thus $\E F\sim c_* n^{3/2}$ and the requested upper bound holds with probability tending to one, in the sense of \cite{bo}.
+
+\paragraph{Joint codegrees.}
+Fix nonnegative orders $t_{ij}$ with sum $t$. Write $Z$ for the average of $\prod_{i<j}\fall{c_R(u_i,u_j)}{t_{ij}}$ over ordered distinct anchors, where $c_R$ counts common neighbours. For the terms with all selected neighbours distinct and outside the anchors, the average is
+$\inj(H_t,R)/\fall nk$. Here $H_t$ has $k$ independent anchors and $t_{ij}$ distinct labelled leaves adjacent to anchors $i,j$ for each pair. Ordering all anchors first proves two-degeneracy. Theorem~\ref{main} gives convergence in $L^2$ to $2^{-t}$.
+
+To justify discarding coincidences even in these moments, take a good prefix with parameters for $H_t\sqcup H_t$ when $t>0$. Every product is bounded by $(2D)^t$. The fraction of tuples spanning an edge in $G$ is $O_k(p)$, and the fraction with an outside neighbour of at least three anchors in $G$ is at most
+\[
+ O_k\left(n^{-3}\sum_x d_G(x)^3\right)=O_k(np^3).
+\]
+Outside this union a chosen neighbour cannot be an anchor, and a leaf shared between different pairs would touch at least three anchors. Repetition within one pair was already excluded. The correction is at most $O_k((2D)^t(p+np^3))=o(1)$ since $(2t+3)\epsilon<1/2$. On bad prefixes use $n^t$ and superpolynomial decay. For $t=0$ the moment is one.
+
+From any subsequence extract a further subsequence with almost sure convergence of all these moments at once by diagonal selection and summable error probabilities (one can realize the graphs on a product space). First moments give tightness. All ordinary moments are linear combinations of factorial moments, and bounded second moments of each monomial give uniform integrability for passage to a weak limit. The product Poisson law is determined by its moments since its moment generating function is finite near zero. Thus every limit agrees with it. On the discrete space, pointwise convergence of masses to a probability law implies total variation convergence by restriction to a finite set of arbitrarily large limiting mass. This proves \eqref{local} in probability. The deterministic-law argument also applies to the factorial moments in Theorem~\ref{main}. Each moment may use its own fixed prefix parameters.
+
+\paragraph{The sixth trace.}
+Theorem~\ref{main} gives $\inj(C_6,R)/s^6\to1$ in $L^2$. A noninjective closed six-walk in $R$ has a repeated vertex at cyclic separation at most three. Separation one is impossible and separation three would give a triangle. Removing a two-step return leaves a four-walk with the same start and end up to cyclic rotation. Record the return position among six cyclic positions, the four-walk rooted at that position and the removed neighbour. These data reconstruct the ordered walk. On a good prefix for $C_6$, the number of such walks is at most
+\[
+ 6\Delta(G)\operatorname{tr}(A_G^4)
+ =6\Delta(G)\left(\sum_x d_G(x)^2+\sum_{x\ne y} c_G(x,y)^2\right)
+ =O(n^{5/2+5\epsilon})=o(n^3),
+\]
+where $A_G$ is the prefix adjacency matrix and the middle identity squares the entries of $A_G^2$. Thus $\operatorname{tr}(A^6)/s^6\whp 1$.
+
+\paragraph{Three-step walks and distances.}
+Let $W=A^3$ and $m=s^3/n$. The four-vertex path gives the lower bound in
+\[
+ (1+o_{\PP}(1))ns^3=\inj(P_4,R)\le\sum_{ij}W_{ij}
+ \le n\sqrt{\operatorname{tr}(A^6)}=(1+o_{\PP}(1))ns^3 .
+\]
+The upper bound uses $\sum W_{ij}^2=\operatorname{tr}(A^6)$. Hence
+\[
+ \frac1{n^2}\sum_{ij}(W_{ij}/m-1)^2
+ =\frac{\operatorname{tr}(A^6)}{s^6}
+ -\frac{2\sum_{ij}W_{ij}}{ns^3}+1\whp 0 .
+\]
+Pairs with no three-step walk contribute one each before averaging. Together with equal or adjacent pairs they form an $o_{\PP}(1)$ fraction by \eqref{edge}. On every remaining pair the distance is two if the codegree is positive and three otherwise. The exceptional probability for $k$ sampled vertices is still $o_{\PP}(1)$ by a union bound. Total variation contracts under the coordinatewise map sending positive counts to two and zero to three. Coupling on the same tuple proves \eqref{distance}.
+
+\paragraph{Spectrum and cuts.}
+Let $u=n^{-1/2}\mathbf1$ and order eigenvalues algebraically. Then
+\[
+ 1+o_{\PP}(1)=u^\top Au/s\le\lambda_1/s
+ \le(\operatorname{tr}(A^6)/s^6)^{1/6}\whp 1 .
+\]
+Subtracting $(\lambda_1/s)^6$ from the normalized trace shows $\max_{i>1}|\lambda_i|/s\whp 0$. For any top unit eigenvector $v_1$, expanding $u$ in an eigenbasis yields
+$u^\top Au/s=(\lambda_1/s)|\langle u,v_1\rangle|^2+o_{\PP}(1)$. Thus
+$\|v_1v_1^\top-uu^\top\|_{\op}=\sqrt{1-|\langle u,v_1\rangle|^2}\whp 0$.
+The spectral decomposition and $\rho J=suu^\top$ give \eqref{spectral}. Testing on $\mathbf1$ gives $\sum_i(d_R(i)-s)^2=o_{\PP}(ns^2)$, proving the degree assertion. For all disjoint sets,
+\[
+ \big|e_R(S,T)-\rho\,|S|\,|T|\big|\le\|A-\rho J\|_{\op}\sqrt{|S||T|}.
+\]
+The common random bound gives the claimed relative error even for sets chosen after seeing $R$. Splitting any linear-sized independent set into two nearly equal parts contradicts this simultaneous estimate with probability tending to one.
+\end{proof}
+
+
+\section*{Appendix. A uniform check for two-degenerate roots}
+For the original class of two-degenerate triangle-free patterns, the collision argument also works conditional on \emph{any} good prefix when averaging over a uniform embedding. Here are the changes, which explain why that approach alone would restrict the theorem.
+
+Expose the vertices of $H$ in a two-degenerate order. With $j=0,1,2$ earlier neighbours the number of choices is $(1+o(1))np^j$, since even $np^2$ tends to infinity and at most $v$ used labels must be excluded. Thus $N_H=\inj(H,G)\sim n^vp^b$ uniformly. For $\ell<L$, order $H$ first and then the births. Without the marked edge each vertex has at most two earlier neighbours. Any subgraph on $a\ge1$ vertices therefore has at most $2(a-1)+1$ edges after adding that edge, and scale at least $D^a$. The first extension bound of Lemma~\ref{early} with no roots yields
+\[
+ \inj(Q^+,G)\le\kappa n^{v+\ell}p^{b+2\ell+1}
+ \le O_H(1)N_H(2D)^\ell D^{-B}
+\]
+since $\kappa pD^B=o(1)$. For longer paths sum the deterministic suffix bound over the $N_H$ root embeddings. Division by $N_H$ now replaces the conditional expectation in \eqref{count}.
+
+For completeness, choose one prefix with parameters for $H\sqcup H$ when $b>0$. With one fixed root and $a$ additional vertices any subgraph retaining the root has at most $2a$ edges, so the first extension bound applies. Specifying one common vertex in two copies and ignoring all other overlaps bounds the intersecting contribution divided by $\mu_H^2$ by
+\[
+ v^2\kappa^2n^{-1}(p/\rho)^{2b}=o(1).
+\]
+Adding a specified nonedge to $H$ uses the preceding unrooted bound with $\ell=0$. The normalized difference between ordinary and induced counts is at most $O_H(\kappa p(p/\rho)^b)=o(1)$. Both estimates hold deterministically on good prefixes because $R\subseteq G$, and polynomial bounds suffice on their complements. These checks need no assumption on the degeneracy of an overlapping union.
+
+
+\begin{thebibliography}{9}
+\bibitem{bo} B. Bollob\'as, \href{https://jayyhk.github.io/papers/bollobas1998.pdf\#page=24}{To prove and conjecture: Paul Erd\H{o}s and his mathematics}, \emph{Amer. Math. Monthly} 105 (1998), pp.~231--232.
+\bibitem{va} \href{https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf\#page=6}{Some of Paul's favorite problems}, Budapest conference booklet, 1999, Problem 3.61 (PDF p.~6).
+\bibitem{ep} \href{https://github.com/TheJustinSunPrize/awards/blob/f6ef7124a8569d2549c2614c6cf64e8da9b32d5e/problems/catalog-0901-1000.md\#JSP-000960}{The Justin Sun Prize, JSP-000960}. See also T. F. Bloom, \href{https://www.erdosproblems.com/1155}{Erd\H{o}s Problem 1155}.
+\bibitem{jk} F. Joos and M. K\"uhn, \emph{The hypergraph removal process}, \href{https://arxiv.org/abs/2412.15039v2}{arXiv:2412.15039v2}, Sections 5--7 and Lemmas 7.15, 10.1.
+\bibitem{keevash} P. Keevash, \emph{The terminal leave in random greedy hypergraph matching}, \href{https://arxiv.org/abs/2610.20414}{arXiv:2610.20414}.
+\bibitem{openai} OpenAI, \emph{The sharp terminal leave in random triangle removal}, 25 September 2026, revision \texttt{25d68c07}. Source sections in order (pp.~4--7, 7--10, 10--15, 15--18, 18--23 and 23--24)
+\oaipath{prefix}{prefix}, \oaipath{queries}{queries}, \oaipath{stability}{stability}, \oaipath{coupling}{coupling}, \oaipath{witnesses}{witnesses}, \oaipath{moments}{moments}.
+See also the \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/188.md}{scope of the Lean formalization}. It concerns \eqref{edge}.
+\end{thebibliography}
+\end{document}

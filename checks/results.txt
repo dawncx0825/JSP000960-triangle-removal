@@ -1,0 +1,18 @@
+n  reachable  terminal  E[F]  E[tr A^6]  E[inj(C6)]
+3 2 1 0 0 0
+4 5 4 3 54 0
+5 26 15 4 128 0
+6 256 25 18/5 756/5 36/5
+7 4972 421 8637/2002 8637/91 8637/1001
+Exact rational checks passed. No asymptotic claim is certified by this program.
+3 2 1 passed
+4 5 4 passed
+5 26 15 passed
+6 256 25 passed
+7 4972 421 passed
+edge 5 {'graphs': 1070, 'proper_subsets': 138762}
+two disjoint edges 4 {'graphs': 443, 'proper_subsets': 33036}
+path 4 {'graphs': 1069, 'proper_subsets': 72438}
+cycle 4 {'graphs': 2141, 'proper_subsets': 134536}
+K4,4 3 {'graphs': 6065, 'proper_subsets': 225120}
+Triangle root rejected as expected.
