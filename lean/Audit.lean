@@ -23,3 +23,27 @@ import JSP960
 #print axioms JSP960.uniform_volume
 #print axioms JSP960.codegree_mean_limit
 #print axioms JSP960.terminal_results
+#print axioms JSP960.flag_law
+#print axioms JSP960.safe_of_cover
+#print axioms JSP960.grid_cover_bound
+#print axioms JSP960.grid_pair_bound
+#print axioms JSP960.grid_block_bound
+#print axioms JSP960.family_cavity_error
+#print axioms JSP960.family_relative_error
+#print axioms JSP960.Six.clean_error
+#print axioms JSP960.Six.clean_upper
+#print axioms JSP960.Six.exceptions_bound
+#print axioms JSP960.Six.mean_walks
+#print axioms JSP960.Six.trace_upper
+#print axioms JSP960.Spectral.trace_eq
+#print axioms JSP960.Spectral.gap_limit
+#print axioms JSP960.Spectral.operator_limit
+#print axioms JSP960.uniform_cut
+#print axioms JSP960.linear_cuts
+#print axioms JSP960.independent_sublinear
+#print axioms JSP960.Spectral.walk_concentration
+#print axioms JSP960.two_iff
+#print axioms JSP960.typical_distance
+
+#print axioms JSP960.Six.labelled_L1
+#print axioms JSP960.Six.induced_L1

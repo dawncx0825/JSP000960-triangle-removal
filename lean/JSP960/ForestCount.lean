@@ -1,4 +1,4 @@
-import OAI.Combinatorics.TriangleRemoval.Main
+import JSP960.WideWitness
 
 /-! Adapted from OpenAI's TriangleRemoval development (Apache-2.0).
 Modified by the JSP960 project for adjacent edge queries. See SOURCES.md. -/
@@ -168,14 +168,14 @@ end TriangleGrowth
 
 theorem forest_actual_witness_count_eventually (c C : ℝ) (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, ∀ (G : Graph n), GoodPrefixGraph n c C G →
-    ∀ r : ℕ, r ≤ 2 → ∀ N R : ℕ, r ≤ R → R ≤ 4 → ∀ (A : TriangleGrowth (lookupGraph G) N (R)),
+    ∀ r : ℕ, r ≤ 3 → ∀ N R : ℕ, r ≤ R → R ≤ 4 → ∀ (A : TriangleGrowth (lookupGraph G) N (R)),
       R ≤ N → (A.seed.backEdges A.roots).card = r →
     ∀ a b : Fin N, A.birthGraph.ExtraEdge (lookupGraph G) A.label a b →
     ((graphEmbeddingSet (insert ({A.pathIndex a b a (A.left_mem_pathUnion a b),
       A.pathIndex a b b (A.right_mem_pathUnion a b)} : Finset _)
       ((A.pathPattern a b).backEdges Finset.univ)) G).card : ℝ) ≤
-      forestMass n R r * (2*prefixD n)^(A.pathSuffix a b (R)).card / prefixD n^50 := by
-  filter_upwards [prefix_short_suppression C,prefix_long_suppression C,
+      forestMass n R r * (2*prefixD n)^(A.pathSuffix a b (R)).card / prefixD n^90 := by
+  filter_upwards [wide_prefix_short_suppression C,wide_prefix_long_suppression C,
     prefix_suffix_scaling,prefix_scales_eventually_pos,eventually_ge_atTop (1 : ℕ)]
     with n hshort hlong hscale hpos hn
   intro G hGood r hr N R hrR hR4 A hR hseed a b he
@@ -187,7 +187,7 @@ theorem forest_actual_witness_count_eventually (c C : ℝ) (hc : 0 < c) :
   have hp0 := hpos.1.le
   have hmass := forestMass_nonneg hp0 R r
   have hD0 : 0 < prefixD n := lt_of_lt_of_le zero_lt_one hpos.2
-  have hden : 0 < prefixD n^50 := pow_pos hD0 _
+  have hden : 0 < prefixD n^90 := pow_pos hD0 _
   have hκ0 : 0 ≤ prefixTemplateFactor n C := by unfold prefixTemplateFactor; positivity
   have hsmall : (n : ℝ)^(-c) ≤ 1 :=
     Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast hn) (neg_nonpos.mpr hc.le)
@@ -205,7 +205,7 @@ theorem forest_actual_witness_count_eventually (c C : ℝ) (hc : 0 < c) :
     calc
       _ ≤ prefixTemplateFactor n C * (((n : ℝ)^R*prefixDensity n^r) * prefixD n^s * prefixDensity n) := h
       _ = (prefixTemplateFactor n C * prefixDensity n) * (((n : ℝ)^R*prefixDensity n^r) * prefixD n^s) := by ring
-      _ ≤ (prefixD n^50)⁻¹ * (forestMass n R r * (2*prefixD n)^s) :=
+      _ ≤ (prefixD n^90)⁻¹ * (forestMass n R r * (2*prefixD n)^s) :=
         mul_le_mul hshort hbase (by positivity) (by positivity)
       _ = _ := by rw [div_eq_mul_inv]; ring
   · have hs100 : 100 ≤ s := Nat.le_of_not_gt hs
@@ -222,7 +222,7 @@ theorem forest_actual_witness_count_eventually (c C : ℝ) (hc : 0 < c) :
     rw [hks] at h
     calc
       _ ≤ prefixTemplateFactor n C * (forestMass n R r * (2*prefixD n)^(s-100)) := h
-      _ ≤ ((2*prefixD n)^100 / prefixD n^50) * (forestMass n R r * (2*prefixD n)^(s-100)) :=
+      _ ≤ ((2*prefixD n)^100 / prefixD n^90) * (forestMass n R r * (2*prefixD n)^(s-100)) :=
         mul_le_mul_of_nonneg_right hlong (by positivity)
       _ = _ := by
         have hp : (2*prefixD n)^100 * (2*prefixD n)^(s-100) = (2*prefixD n)^s := by
@@ -235,8 +235,8 @@ theorem forest_actual_witness_count_eventually (c C : ℝ) (hc : 0 < c) :
 
 
 def forest_WitnessEmbeddingBound {n R d : ℕ} {G : Graph n}
-    (r : ℕ) (W : BoundedEmbeddedWitness G R d) : Prop :=
+    (r : ℕ) (W : wide_BoundedEmbeddedWitness G R d) : Prop :=
   ((graphEmbeddingSet (decodeWitnessPattern W.2.2.1).2 G).card : ℝ) ≤
-    forestMass n R r * (2*prefixD n)^W.1.val.2.val / prefixD n^50
+    forestMass n R r * (2*prefixD n)^W.1.val.2.val / prefixD n^90
 
 end OAI.SharpTerminalLeave

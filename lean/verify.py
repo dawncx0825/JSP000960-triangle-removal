@@ -10,6 +10,7 @@ import hashlib
 import os
 import re
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
@@ -52,13 +53,13 @@ def run():
         env = os.environ.copy()
         path = [str(Path(p).resolve()) for p in env.get("LEAN_PATH", "").split(os.pathsep) if p]
         env["LEAN_PATH"] = os.pathsep.join([str(build), *path])
-        def check(name):
+        def check(name, generated=False):
             filename = source(name)
             obj = build / filename.with_suffix(".olean")
             obj.parent.mkdir(parents=True, exist_ok=True)
             cmd = ["lean", "-j3", "-DautoImplicit=false", "-o", str(obj), str(filename)]
             print("Checking", name, flush=True)
-            out = subprocess.run(cmd, cwd=build if name == UP else ROOT,
+            out = subprocess.run(cmd, cwd=build if generated else ROOT,
                 capture_output=True, text=True, env=env)
             if out.stdout:
                 print(out.stdout, end="", flush=True)
@@ -70,7 +71,9 @@ def run():
         p = build / source(UP)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(merged)
-        check(UP)
+        check(UP, True)
+        grouped = "--compact" in sys.argv
+        local = ["import " + UP + "\n"]
         checked = {UP}
         def visit(name):
             if name in checked:
@@ -78,8 +81,16 @@ def run():
             for dep in imports(name):
                 visit(dep)
             checked.add(name)
+            if grouped:
+                body = re.sub(r"^import .*\n", "", source(name).read_text(), flags=re.M)
+                local.append("\n-- " + name + "\nsection\n" + body + "\nend\n")
+                return
             return check(name)
         audit = visit("Audit")
+        if grouped:
+            print("Grouped local modules including audit in dependency order", flush=True)
+            (build / source("Grouped")).write_text("".join(local))
+            audit = check("Grouped", True)
         wanted = set(re.findall(r"^#print axioms (\S+)", source("Audit").read_text(), re.M))
         found = dict(re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]", audit))
         if set(found) != wanted or "JSP960.terminal_results" not in wanted:

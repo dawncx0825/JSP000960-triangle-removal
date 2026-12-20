@@ -9,7 +9,7 @@ noncomputable section
 variable {n : ℕ}
 
 def scaledEnergy (G : Graph n) : ℝ := degreeEnergy G / (n : ℝ)^2
-def energyLoss : ℝ := 16384*(3 : ℝ)^48 + 7
+def energyLoss : ℝ := 16384*(3 : ℝ)^75 + 7
 
 lemma exceptional_small (hD : 1 ≤ prefixD n)
     (hs : prefixDensity n ≤ (prefixD n ^ 50)⁻¹) :
@@ -28,16 +28,27 @@ lemma exceptional_small (hD : 1 ≤ prefixD n)
   apply le_trans _ (mul_le_mul_of_nonneg_left h (sq_nonneg (n : ℝ)))
   exact le_of_eq (by ring)
 
+
+lemma wide_collision_power_bound {D : ℝ} (hD : 1 ≤ D) :
+    (1+2*D)^75/D^90 ≤ (3 : ℝ)^75/D^2 := by
+  have hd := zero_lt_one.trans_le hD
+  calc
+    _ ≤ (3*D)^75/D^90 :=
+      div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) (by linarith) _) (by positivity)
+    _ = (3 : ℝ)^75/D^15 := by rw [mul_pow]; field_simp
+    _ ≤ _ := div_le_div_of_nonneg_left (by positivity) (by positivity)
+      (pow_le_pow_right₀ hD (by norm_num))
+
 lemma charge_small (hD : 1 ≤ prefixD n) :
-    4096*forestMass n 3 2*((1+2*prefixD n)^48/prefixD n^50) ≤
-    (n : ℝ)^2 * ((16384*(3 : ℝ)^48)*(1/prefixD n)) := by
+    4096*forestMass n 3 2*((1+2*prefixD n)^75/prefixD n^90) ≤
+    (n : ℝ)^2 * ((16384*(3 : ℝ)^75)*(1/prefixD n)) := by
   have hd := zero_lt_one.trans_le hD
   have hid : forestMass n 3 2 = 4*(n : ℝ)^2*prefixD n := by
     unfold forestMass prefixD
     norm_num
     ring
   rw [hid]
-  apply (mul_le_mul_of_nonneg_left (collision_power_48_bound hD) (by positivity :
+  apply (mul_le_mul_of_nonneg_left (wide_collision_power_bound hD) (by positivity :
     0 ≤ 4096 * (4*(n : ℝ)^2*prefixD n))).trans_eq
   field_simp
   ring

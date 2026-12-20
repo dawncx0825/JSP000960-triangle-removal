@@ -50,7 +50,7 @@ lemma pair_upper {G : Graph n} (hG : G ⊆ completeGraph n) {D ε : ℝ}
 lemma fork_sum (c C : ℝ) (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, ∀ G : Graph n, GoodPrefixGraph n c C G → G.Nonempty →
       ∑ e ∈ G, ∑ f ∈ G, forkCharge G e f ≤
-        4096*forestMass n 3 2*((1+2*prefixD n)^48/prefixD n^50) := by
+        4096*forestMass n 3 2*((1+2*prefixD n)^75/prefixD n^90) := by
   filter_upwards [averaged_fork_collisionCost c C hc] with n hh
   intro G hg hne
   have hm : 0 < (G.card : ℝ) := Nat.cast_pos.mpr hne.card_pos
@@ -62,7 +62,7 @@ lemma fork_sum (c C : ℝ) (hc : 0 < c) :
 lemma energy_bound (c C : ℝ) (hc : 0 < c) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, ∀ G : Graph n, GoodPrefixGraph n c C G → G.Nonempty →
       pmfMean (finish G) degreeEnergy ≤
-        4096*forestMass n 3 2*((1+2*prefixD n)^48/prefixD n^50) +
+        4096*forestMass n 3 2*((1+2*prefixD n)^75/prefixD n^90) +
         (G.card : ℝ)*(2*(1+6*prefixD n)) +
         degreeEnergy G*((1+ε)^2*(cavityReference (prefixD n) 1)^2) := by
   filter_upwards [fork_sum c C hc,goodPrefix_cavity_stability hc hε,

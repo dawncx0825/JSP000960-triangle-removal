@@ -8,6 +8,30 @@ open Filter MeasureTheory
 open scoped BigOperators ENNReal Classical Topology Matrix.Norms.Operator
 namespace OAI.SharpTerminalLeave
 
+lemma wide_collision_exponential_identity {D : ℝ} (hD : 0 < D) :
+    (1+2*D)^3*Real.exp (72*D*(2*witnessMu D)) = (1+2*D)^75 := by
+  have he : 72*D*(2*witnessMu D) = 72*Real.log (1+2*D) := by
+    unfold witnessMu
+    field_simp
+  rw [he,show (72 : ℝ) = (72 : ℕ) by norm_num,Real.exp_nat_mul,
+    Real.exp_log (by linarith : 0 < 1+2*D),← pow_add]
+
+
+lemma wide_grid_collision_majorant_tendsto (K : ℝ) {D : ℝ} (hD : 0 < D) :
+    Tendsto (fun j : ℕ => (K*(1+2*D)^3/D^90)*
+      Real.exp (72*D*prefixWeight (fun t => (2/((j+1 : ℕ) : ℝ))*
+        cavityWeight D ((t : ℝ)/(j+1 : ℕ))) (j+1)))
+      atTop (𝓝 (K*(1+2*D)^75/D^90)) := by
+  have hh := (Real.continuous_exp.continuousAt.tendsto.comp
+    ((grid_prefixWeight_tendsto hD).const_mul (72*D))).const_mul
+    (K*(1+2*D)^3/D^90)
+  have he : (K*(1+2*D)^3/D^90)*Real.exp (72*D*(2*witnessMu D)) =
+      K*(1+2*D)^75/D^90 := by
+    calc
+      _ = K*((1+2*D)^3*Real.exp (72*D*(2*witnessMu D)))/D^90 := by ring
+      _ = _ := by rw [wide_collision_exponential_identity hD]
+  rwa [he] at hh
+
 def OpenFork {n : ℕ} (G : Graph n) (e f : Finset (Fin n)) : Prop :=
   e ≠ f ∧ ¬ Disjoint e f ∧
     (QueryCall.mk [] ({e,f} : Graph n) none).Separated (triangleHypergraph G)
@@ -32,8 +56,8 @@ theorem canonical_collision_fork_sum (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
     (C : ℝ) (_hC : 1 ≤ C) (_hlower : ∀ t ≤ N, 1 ≤ C*b t)
     (d k : ℕ) (_hkd : k ≤ d) (_hkN : k ≤ N),
     tracedCollisionProbability (triangleHypergraph G) N d k {e,f} none ≤
-      ∑ W : BoundedEmbeddedWitness G 3 d,
-        if forest_WitnessEmbeddingBound 2 W ∧ embeddedWitnessRoots W = {e,f} then
+      ∑ W : wide_BoundedEmbeddedWitness G 3 d,
+        if forest_WitnessEmbeddingBound 2 W ∧ wide_embeddedWitnessRoots W = {e,f} then
           C^3 * ((3*prefixWeight (fun t => (2/(N : ℝ))*b t) k)^W.1.val.2.val /
             (W.1.val.2.val.factorial : ℝ)) else 0 := by
   classical
@@ -56,7 +80,7 @@ theorem canonical_collision_fork_sum (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
     have hu := Finset.card_union_add_card_inter e f
     omega
   have hh := hn G hGood {e,f} none hm (by intro a ha; simp only [Finset.mem_insert,Finset.mem_singleton] at ha; rcases ha with rfl | rfl <;> assumption)
-    (by rw [hcard]) (by rw [hbi,hcard]; norm_num) (by rw [hbi]; norm_num) hsep
+    (by rw [hcard]; norm_num) (by rw [hbi,hcard]; norm_num) (by rw [hbi]; norm_num) hsep
     N b hb hq C hC hlower d k hkd hkN
   rw [hbi] at hh
   simpa only [hcard] using hh
@@ -70,8 +94,8 @@ theorem averaged_fork_grid_collision (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
     pmfMean (PMF.uniformOfFinset G hne) (fun e =>
       pmfMean (PMF.uniformOfFinset G hne) (fun f => if OpenFork G e f then
         tracedCollisionProbability (triangleHypergraph G) N d k {e,f} none else 0)) ≤
-      ((4096*forestMass n 3 2/(G.card : ℝ)^2)*C^3/prefixD n^50)*
-        Real.exp (45*prefixD n*prefixWeight (fun t => (2/(N : ℝ))*b t) k) := by
+      ((4096*forestMass n 3 2/(G.card : ℝ)^2)*C^3/prefixD n^90)*
+        Real.exp (72*prefixD n*prefixWeight (fun t => (2/(N : ℝ))*b t) k) := by
   classical
   filter_upwards [canonical_collision_fork_sum c₀ C₀ hc₀, prefix_scales_eventually_pos] with n hn hp
   intro G hGood hne N _ b hb hq C hC hlower d k hkd hkN
@@ -80,9 +104,9 @@ theorem averaged_fork_grid_collision (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
     apply Finset.sum_nonneg
     intro t _
     exact mul_nonneg (by positivity) (hb t)
-  let w (W : BoundedEmbeddedWitness G 3 d) : ℝ :=
+  let w (W : wide_BoundedEmbeddedWitness G 3 d) : ℝ :=
     if forest_WitnessEmbeddingBound 2 W then C^3*((3*x)^W.1.val.2.val/(W.1.val.2.val.factorial : ℝ)) else 0
-  have hw (W : BoundedEmbeddedWitness G 3 d) : 0 ≤ w W := by
+  have hw (W : wide_BoundedEmbeddedWitness G 3 d) : 0 ≤ w W := by
     dsimp only [w]
     split_ifs <;> positivity
   have hcover : pmfMean (PMF.uniformOfFinset G hne) (fun e =>
@@ -90,8 +114,8 @@ theorem averaged_fork_grid_collision (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
         tracedCollisionProbability (triangleHypergraph G) N d k {e,f} none else 0)) ≤
       pmfMean (PMF.uniformOfFinset G hne) (fun e =>
       pmfMean (PMF.uniformOfFinset G hne) (fun f =>
-        ∑ W : BoundedEmbeddedWitness G 3 d,
-          if e ≠ f ∧ embeddedWitnessRoots W = {e,f} then w W else 0)) := by
+        ∑ W : wide_BoundedEmbeddedWitness G 3 d,
+          if e ≠ f ∧ wide_embeddedWitnessRoots W = {e,f} then w W else 0)) := by
     apply pmfMean_mono
     intro e he
     apply pmfMean_mono
@@ -106,13 +130,13 @@ theorem averaged_fork_grid_collision (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
       apply Finset.sum_congr rfl
       intro W _
       by_cases hW : forest_WitnessEmbeddingBound 2 W <;>
-        by_cases hroot : embeddedWitnessRoots W = {e,f} <;>
+        by_cases hroot : wide_embeddedWitnessRoots W = {e,f} <;>
           simp [w,x,hef,hW,hroot]
     · rw [ite_eq_right hd]
       apply Finset.sum_nonneg
       intro W _
       split_ifs <;> first | exact hw W | rfl
-  have hsample := uniform_two_root_weighted_sum G hne embeddedWitnessRoots w hw
+  have hsample := uniform_two_root_weighted_sum G hne wide_embeddedWitnessRoots w hw
   have hsum := forest_witness_total_weight_bound (d := d) (r := 2) G (by norm_num : 3 ≤ 4) (forestMass_nonneg hp.1.le 3 2)
     (show 0 ≤ C by linarith) hx
   apply (hcover.trans hsample).trans
@@ -127,7 +151,7 @@ theorem averaged_fork_collisionCost (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
     pmfMean (PMF.uniformOfFinset G hne) (fun e =>
       pmfMean (PMF.uniformOfFinset G hne) (fun f => if OpenFork G e f then
         collisionCost (triangleHypergraph G) {e,f} none else 0)) ≤
-      (4096*forestMass n 3 2/(G.card : ℝ)^2)*(1+2*prefixD n)^48/prefixD n^50 := by
+      (4096*forestMass n 3 2/(G.card : ℝ)^2)*(1+2*prefixD n)^75/prefixD n^90 := by
   classical
   filter_upwards [averaged_fork_grid_collision c₀ C₀ hc₀,
     goodPrefix_full_grid_rows hc₀,goodPrefix_full_continuous_rows hc₀] with n hfinite hrows hn
@@ -137,8 +161,8 @@ theorem averaged_fork_collisionCost (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
   let PP := P.bind (fun e => P.map (Prod.mk e))
   let f : (Finset (Fin n) × Finset (Fin n)) → ℕ → ℝ := fun ef j =>
     if OpenFork G ef.1 ef.2 then gridCollision (triangleHypergraph G) {ef.1,ef.2} none j else 0
-  let g : ℕ → ℝ := fun j => ((4096*forestMass n 3 2/(G.card : ℝ)^2)*(1+2*D)^3/D^50)*
-    Real.exp (45*D*prefixWeight (fun t => (2/((j+1 : ℕ) : ℝ))*
+  let g : ℕ → ℝ := fun j => ((4096*forestMass n 3 2/(G.card : ℝ)^2)*(1+2*D)^3/D^90)*
+    Real.exp (72*D*prefixWeight (fun t => (2/((j+1 : ℕ) : ℝ))*
       cavityWeight D ((t : ℝ)/(j+1 : ℕ))) (j+1))
   have hbound (ef : Finset (Fin n) × Finset (Fin n)) (j : ℕ) : 0 ≤ f ef j := by
     dsimp only [f]
@@ -157,7 +181,7 @@ theorem averaged_fork_collisionCost (c₀ C₀ : ℝ) (hc₀ : 0 < c₀) :
       (j+1) (j+1) le_rfl le_rfl
     simpa only [gridCollision_eq_trace,P,f,g,D] using hh
   have hh := pmfMean_liminf_le_of_tendsto_upper PP f hbound g
-    (grid_collision_majorant_tendsto (4096*forestMass n 3 2/(G.card : ℝ)^2) hn.1) hupper
+    (wide_grid_collision_majorant_tendsto (4096*forestMass n 3 2/(G.card : ℝ)^2) hn.1) hupper
   dsimp only [PP] at hh
   rw [pmfMean_bind] at hh
   simp_rw [pmfMean_map] at hh
