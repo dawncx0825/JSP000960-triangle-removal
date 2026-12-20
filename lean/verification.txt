@@ -1,0 +1,92 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Verified 287 upstream modules, compact SHA256 d24a88d140d153aaec53c5ef9624109a18e338ae8f4e9c1113864d81ef5939d3
+Checking OAI.Combinatorics.TriangleRemoval.Main
+Checking JSP960.Quantitative
+Checking JSP960.PrefixStructure
+Checking JSP960.Mixing
+Checking JSP960.MaskMoments
+Checking JSP960.MaskConcentration
+Checking JSP960.Predictable
+Checking JSP960.Cuts
+Checking JSP960.TerminalCut
+Checking JSP960.ForestSeed
+Checking JSP960.ForestCount
+Checking JSP960.ForestCollision
+Checking JSP960.ForestWeight
+Checking JSP960.ForkCost
+Checking JSP960.ForkMoment
+Checking JSP960.ForkBound
+Checking JSP960.EnergyLimit
+Checking JSP960.DegreeVariance
+Checking JSP960.Statistics
+Checking JSP960
+Checking Audit
+theorem JSP960.terminal_results : (∀ (n : ℕ),
+    ∀ G ∈ (OAI.SharpTerminalLeave.terminalLaw n).support, OAI.SharpTerminalLeave.triangles G = ∅) ∧
+  (∃ a b,
+      0 < a ∧
+        0 < b ∧
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            (a * ↑n ^ (3 / 2) ≤ OAI.SharpTerminalLeave.expectation n fun G => ↑(Finset.card G)) ∧
+              (OAI.SharpTerminalLeave.expectation n fun G => ↑(Finset.card G)) ≤ b * ↑n ^ (3 / 2)) ∧
+    (∀ (C : ℝ),
+        OAI.SharpTerminalLeave.sharpConstant < C →
+          Filter.Tendsto (fun n => OAI.SharpTerminalLeave.probability n fun G => C * ↑n ^ (3 / 2) < ↑(Finset.card G))
+            Filter.atTop (nhds 0)) ∧
+      Filter.Tendsto (fun n => OAI.SharpTerminalLeave.expectation n JSP960.degreeMSE) Filter.atTop (nhds 0) ∧
+        (∀ (ε δ : ℝ),
+            0 < ε →
+              0 < δ →
+                Filter.Tendsto
+                  (fun n => OAI.SharpTerminalLeave.probability n fun G => δ < ↑(JSP960.atypical G ε).card / ↑n)
+                  Filter.atTop (nhds 0)) ∧
+          (∀ (ε : ℝ),
+              0 < ε →
+                Filter.Tendsto
+                  (fun n => OAI.SharpTerminalLeave.probability n fun G => ε < |JSP960.codegreeMean G - 1 / 2|)
+                  Filter.atTop (nhds 0)) ∧
+            (∀ (ε : ℝ),
+                0 < ε →
+                  Filter.Tendsto
+                    (fun n => OAI.SharpTerminalLeave.probability n fun G => ∃ S, ε < |JSP960.volumeError G S|)
+                    Filter.atTop (nhds 0)) ∧
+              (∀ (S T : (n : ℕ) → Finset (Fin n)),
+                  (∀ (n : ℕ), Disjoint (S n) (T n)) →
+                    ∀ (ε : ℝ),
+                      0 < ε →
+                        Filter.Tendsto
+                          (fun n => OAI.SharpTerminalLeave.probability n fun G => ε < JSP960.cutDeviation (S n) (T n) G)
+                          Filter.atTop (nhds 0)) ∧
+                ∀ (K : ℝ),
+                  Filter.Tendsto (fun n => ↑n ^ K * OAI.SharpTerminalLeave.probability n fun G => ¬JSP960.LocalCaps n G)
+                    Filter.atTop (nhds 0) :=
+⟨fun x x_1 h => OAI.SharpTerminalLeave.terminal_triangle_free h,
+  ⟨JSP960.expected_order,
+    ⟨JSP960.terminal_tail,
+      ⟨JSP960.degree_mse_tendsto,
+        ⟨JSP960.typical_degree,
+          ⟨JSP960.codegree_mean_limit,
+            ⟨JSP960.uniform_volume, ⟨JSP960.terminal_cut, JSP960.localCaps_superpolynomial⟩⟩⟩⟩⟩⟩⟩⟩
+'OAI.SharpTerminalLeave.sharp_terminal_leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.terminal_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.expected_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.localCaps_superpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.masked_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.mask_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.terminal_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.predictable_thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.cut_error_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.prefix_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.adaptive_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.terminal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.SharpTerminalLeave.forest_canonical_collision_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.SharpTerminalLeave.forest_witness_total_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.SharpTerminalLeave.averaged_fork_collisionCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.total_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.degree_mse_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.typical_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.uniform_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.codegree_mean_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP960.terminal_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 19 local modules and 22 axiom checks
