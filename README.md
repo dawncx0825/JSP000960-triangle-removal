@@ -2,7 +2,7 @@
 
 [Paper (PDF)](paper/terminal-structure-revised.pdf) · [TeX](paper/terminal-structure-revised.tex) · [JSP-000960](https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0901-1000.md#JSP-000960) · [Erdős 1155](https://www.erdosproblems.com/1155)
 
-Start with the complete graph, choose a remaining triangle uniformly and delete all three of its edges. Repeat until no triangle remains. We submit this manuscript as a complete mathematical solution to both parts of JSP-000960. The same fixed-subgraph theorem yields the sharp edge count and the typical structure of the final graph. [Solver submission #5874](https://github.com/TheJustinSunPrize/awards/pull/5874) is pending review.
+Start with the complete graph, choose a remaining triangle uniformly and delete all three of its edges. Repeat until no triangle remains. We submit this manuscript as a complete mathematical solution to both parts of JSP-000960. The same fixed-subgraph theorem yields the sharp edge count and the typical structure of the final graph.
 
 ## Results
 
